@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Philly 2026 · Michael Malin</title>
+<style>
+:root{--bg:#0F1117;--bg2:#181B24;--bg3:#21263A;--bdr:#2A2F42;--txt:#F0F2F8;--mut:#7A82A0;--bl:#4B8BFF;--bl-d:#1A2A4A;--gr:#3DCC7E;--gr-d:#0E2E1E;--am:#F5A623;--am-d:#2E1F05;--pu:#A78BFA;--pu-d:#1E1535;--mono:'SF Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--r:8px;--r2:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);font-size:14px;min-height:100vh}
+.shell{max-width:960px;margin:0 auto;padding:24px 16px 60px}
+.hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.hdr h1{font-size:22px;font-weight:600;color:var(--txt);letter-spacing:-.3px}
+.hdr h1 em{color:var(--bl);font-style:normal}
+.hdr p{font-size:12px;color:var(--mut);margin-top:4px}
+.cd{font-family:var(--mono);font-size:13px;background:var(--bl-d);color:var(--bl);border:1px solid var(--bl);border-radius:20px;padding:5px 14px;white-space:nowrap}
+.mets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.met{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r2);padding:14px 16px}
+.met-l{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:5px}
+.met-v{font-size:26px;font-weight:600;font-family:var(--mono);color:var(--txt);line-height:1}
+.met-s{font-size:11px;color:var(--mut);margin-top:4px}
+.pb{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;margin-top:8px}
+.pb-f{height:100%;background:var(--bl);border-radius:2px;transition:width .5s}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--bdr);margin-bottom:20px}
+.tab{font-family:var(--sans);font-size:13px;padding:8px 16px;background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--mut);cursor:pointer;transition:color .12s}
+.tab:hover{color:var(--txt)}
+.tab.on{color:var(--txt);border-bottom-color:var(--bl);font-weight:500}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;font-size:11px;font-family:var(--mono);padding:4px 11px;border-radius:20px;border:1px solid var(--bdr);background:var(--bg2);color:var(--mut);cursor:pointer;transition:all .1s}
+.chip:hover{border-color:var(--bl);color:var(--txt)}
+.chip.on{background:var(--bl-d);border-color:var(--bl);color:var(--bl);font-weight:600}
+.chip.past{opacity:.32}
+.leg{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.leg-i{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut)}
+.leg-d{width:10px;height:10px;border-radius:3px}
+.wcard{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r2);padding:16px;margin-bottom:10px}
+.wcard.cur{border-color:var(--bl)}
+.wh{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:6px}
+.wt{font-size:15px;font-weight:600;color:var(--txt);display:flex;align-items:center;gap:8px}
+.wd{font-size:12px;color:var(--mut);font-weight:400}
+.cb{font-size:10px;background:var(--bl-d);color:var(--bl);border:1px solid var(--bl);border-radius:20px;padding:2px 8px;font-weight:500}
+.wm{font-family:var(--mono);font-size:13px;color:var(--mut)}
+.dg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
+.dc{border-radius:7px;padding:8px 4px;text-align:center;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid transparent}
+.dcl{font-size:10px;font-weight:600;letter-spacing:.04em;margin-bottom:4px;text-transform:uppercase}
+.dcm{font-size:14px;font-weight:700;font-family:var(--mono)}
+.dct{font-size:9px;font-weight:600;margin-top:3px;text-transform:uppercase;letter-spacing:.04em}
+.dc.rest{background:var(--bg3);border-color:var(--bdr)}.dc.rest .dcl,.dc.rest .dcm{color:var(--mut)}
+.dc.easy{background:var(--bg3);border-color:var(--bdr)}.dc.easy .dcl{color:var(--mut)}.dc.easy .dcm{color:var(--txt)}
+.dc.wkt{background:var(--gr-d);border-color:var(--gr)}.dc.wkt .dcl{color:var(--gr)}.dc.wkt .dcm{color:#fff}.dc.wkt .dct{color:var(--gr)}
+.dc.mp{background:var(--am-d);border-color:var(--am)}.dc.mp .dcl{color:var(--am)}.dc.mp .dcm{color:#fff}.dc.mp .dct{color:var(--am)}
+.dc.long{background:var(--pu-d);border-color:var(--pu)}.dc.long .dcl{color:var(--pu)}.dc.long .dcm{color:#fff}.dc.long .dct{color:var(--pu)}
+.dc.race{background:var(--bl-d);border-color:var(--bl)}.dc.race .dcl{color:var(--bl)}.dc.race .dcm{color:#fff}.dc.race .dct{color:var(--bl)}
+.wo{background:var(--bg3);border-radius:var(--r);padding:10px 13px;font-size:12px;line-height:1.6;color:var(--mut)}
+.wo b{color:var(--txt);font-weight:500}
+.wo-r{margin-bottom:3px}.wo-r:last-child{margin-bottom:0}
+.more{width:100%;margin-top:8px;background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r);padding:10px;font-size:13px;color:var(--mut);cursor:pointer;font-family:var(--sans);transition:all .12s}
+.more:hover{border-color:var(--bl);color:var(--txt)}
+.sinfo{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r2);padding:14px 16px;margin-bottom:16px;font-size:13px;color:var(--mut);line-height:1.7}
+.sinfo a{color:var(--bl)}
+.sinfo code{font-family:var(--mono);font-size:12px}
+.trow{display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.ti{flex:1;min-width:220px;background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r);padding:9px 13px;font-size:13px;color:var(--txt);font-family:var(--sans);transition:border-color .12s}
+.ti:focus{outline:none;border-color:var(--bl)}
+.ti::placeholder{color:var(--mut)}
+.btn{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r);padding:9px 16px;font-size:13px;color:var(--txt);cursor:pointer;font-family:var(--sans);transition:all .12s;white-space:nowrap}
+.btn:hover{border-color:var(--bl)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.pri{background:var(--bl-d);border-color:var(--bl);color:var(--bl);font-weight:500}
+.btn.pri:hover{background:var(--bl);color:#fff}
+.stat{font-size:12px;color:var(--mut);margin-bottom:10px;min-height:18px}
+.stat.err{color:#FF5C5C}
+.ac{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r2);padding:14px 16px;margin-bottom:10px}
+.an{font-size:14px;font-weight:600;color:var(--txt);margin-bottom:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.aw{font-size:10px;background:var(--bl-d);color:var(--bl);border:1px solid var(--bl);border-radius:20px;padding:2px 8px;font-weight:500;font-family:var(--mono)}
+.ap{font-size:10px;background:var(--bg3);color:var(--mut);border:1px solid var(--bdr);border-radius:20px;padding:2px 8px}
+.am{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mut);margin-bottom:9px;font-family:var(--mono)}
+.adesc{font-size:12px;color:var(--mut);margin-bottom:9px;font-style:italic;border-left:2px solid var(--bdr);padding-left:10px}
+.ab{background:none;border:1px solid var(--bl);border-radius:var(--r);padding:5px 12px;font-size:12px;color:var(--bl);cursor:pointer;font-family:var(--sans);transition:all .12s}
+.ab:hover{background:var(--bl-d)}
+.ab:disabled{opacity:.4;cursor:not-allowed}
+.fb{background:var(--bg3);border-left:3px solid var(--bl);border-radius:0 var(--r) var(--r) 0;padding:11px 14px;font-size:13px;line-height:1.65;color:var(--txt);margin-top:10px;display:none}
+.fb.show{display:block}
+.fb.load{color:var(--mut);font-style:italic}
+.sheet-status{font-size:12px;padding:8px 12px;border-radius:var(--r);margin-bottom:14px;display:none}
+.sheet-status.ok{background:var(--gr-d);color:var(--gr);border:1px solid var(--gr);display:block}
+.sheet-status.err{background:#2A1010;color:#FF5C5C;border:1px solid #FF5C5C;display:block}
+@media(max-width:600px){.mets{grid-template-columns:repeat(2,1fr)}.dg{gap:3px}.dc{min-height:50px;padding:5px 2px}.dcm{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="hdr">
+    <div>
+      <h1>Philly <em>2026</em> · Michael Malin</h1>
+      <p>22 weeks · Jun 22 – Nov 21, 2026 · Target: 2:50:00</p>
+    </div>
+    <div class="cd" id="cd">— days</div>
+  </div>
+
+  <div class="mets">
+    <div class="met"><div class="met-l">Block miles</div><div class="met-v">727</div><div class="met-s">planned total</div></div>
+    <div class="met"><div class="met-l">This week</div><div class="met-v" id="mv">—</div><div class="met-s">mile goal</div></div>
+    <div class="met"><div class="met-l">Week</div><div class="met-v" id="mw">—</div><div class="met-s">of 22</div></div>
+    <div class="met"><div class="met-l">Progress</div><div class="met-v" id="mp">—</div><div class="met-s"><div class="pb"><div class="pb-f" id="pbf" style="width:0%"></div></div></div></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" onclick="showTab('s',this)">Schedule</button>
+    <button class="tab" onclick="showTab('r',this)">Strava analysis</button>
+  </div>
+
+  <div id="ps">
+    <div class="sheet-status" id="sheet-status"></div>
+    <div class="leg">
+      <span class="leg-i"><span class="leg-d" style="background:var(--gr)"></span>Workout</span>
+      <span class="leg-i"><span class="leg-d" style="background:var(--am)"></span>Marathon pace</span>
+      <span class="leg-i"><span class="leg-d" style="background:var(--pu)"></span>Long run</span>
+      <span class="leg-i"><span class="leg-d" style="background:var(--bl)"></span>Race</span>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="weeks"></div>
+  </div>
+
+  <div id="pr" style="display:none">
+    <div class="sinfo">
+      Paste a Strava access token to fetch live activities — the request is proxied through the Claude API so there are no CORS issues.
+      Get one at <a href="https://www.strava.com/settings/api" target="_blank">strava.com/settings/api</a>
+      (needs <code>activity:read_all</code> scope). Token stays in this session only.
+    </div>
+    <div class="trow">
+      <input class="ti" id="tok" type="password" placeholder="Strava access token…" onkeydown="if(event.key==='Enter')fetchRuns()"/>
+      <button class="btn pri" onclick="fetchRuns()" id="fetch-btn">Fetch runs</button>
+      <button class="btn" onclick="analyzeAll()" id="all-btn" style="display:none">Analyze all</button>
+    </div>
+    <div class="stat" id="st"></div>
+    <div id="alist"></div>
+  </div>
+
+</div>
+<script>
+// ── Apps Script URL — your Google Sheet backend ──
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby4mKdSgykd05mxfkZ2bhiUAALnQW1UwCwGX0C5AQ5a8jTtlts3rJdzdZKDSLe4ddrg/exec";
+
+// ── Fallback hardcoded plan (used if sheet fetch fails) ──
+const FALLBACK_WEEKS = [
+  {n:1,mon:"2026-06-22",dates:"Jun 22–28",mpw:30,days:["OFF","10ø","4","3","OFF","3","10"],w1:"DTRC workout",w2:"2×1600m @ Threshold + 4×200m @ Interval",w3:"",mp:"",race:"Macklind Mile"},
+  {n:2,mon:"2026-06-29",dates:"Jun 29–Jul 5",mpw:35,days:["OFF","12ø","4","3","5","OFF","11"],w1:"DTRC workout",w2:"3×800m @ Threshold + 3×800m @ Interval",w3:"",mp:"",race:""},
+  {n:3,mon:"2026-07-06",dates:"Jul 6–12",mpw:40,days:["OFF","12ø","7","3","6","OFF","12"],w1:"DTRC workout",w2:"4×400m @ Threshold + 4×400m @ Interval",w3:"",mp:"",race:""},
+  {n:4,mon:"2026-07-13",dates:"Jul 13–19",mpw:44,days:["OFF","12ø","7","3","8","OFF","14"],w1:"DTRC workout",w2:"4×1000m @ Interval + 1×400m @ Repetition",w3:"",mp:"",race:""},
+  {n:5,mon:"2026-07-20",dates:"Jul 20–26",mpw:48,days:["OFF","12ø","7","4","10","OFF","15"],w1:"DTRC workout",w2:"4×400m @ Interval + 3×400m @ Repetition",w3:"",mp:"6 miles at MP",race:""},
+  {n:6,mon:"2026-07-27",dates:"Jul 27–Aug 2",mpw:47,days:["OFF","12ø","6","4","10","OFF","15"],w1:"DTRC workout",w2:"",w3:"2 mi WU · 2×3 mi @ Threshold / 4 min rest · 2 mi CD",mp:"",race:""},
+  {n:7,mon:"2026-08-03",dates:"Aug 3–9",mpw:50,days:["5","13ø","8","5","10","OFF","14"],w1:"TBA",w2:"TBA",w3:"",mp:"",race:""},
+  {n:8,mon:"2026-08-10",dates:"Aug 10–16",mpw:55,days:["5","14ø","8","5","9","OFF","14"],w1:"TBA",w2:"TBA",w3:"",mp:"",race:""},
+  {n:9,mon:"2026-08-17",dates:"Aug 17–23",mpw:57,days:["5","14ø","9","5","9","OFF","15"],w1:"TBA",w2:"TBA",w3:"",mp:"",race:""},
+  {n:10,mon:"2026-08-24",dates:"Aug 24–30",mpw:60,days:["5","15ø","9","5","9","OFF","17"],w1:"TBA",w2:"TBA",w3:"",mp:"",race:""},
+  {n:11,mon:"2026-08-31",dates:"Aug 31–Sep 6",mpw:62,days:["5","15ø","9","5","10","OFF","18"],w1:"TBA",w2:"TBA",w3:"",mp:"",race:""},
+  {n:12,mon:"2026-09-07",dates:"Sep 7–13",mpw:60,days:["5","14ø","9","5","9","8","10"],w1:"TBA",w2:"TBA",w3:"",mp:"",race:""},
+  {n:13,mon:"2026-09-14",dates:"Sep 14–20",mpw:63,days:["5","15ø","9","5","10","8","11"],w1:"TBA",w2:"TBA",w3:"",mp:"",race:""},
+  {n:14,mon:"2026-09-21",dates:"Sep 21–27",mpw:65,days:["5","16ø","8","5","9","5","17"],w1:"TBA",w2:"TBA",w3:"",mp:"17 mi — last 3 at goal MP",race:""},
+  {n:15,mon:"2026-09-28",dates:"Sep 28–Oct 4",mpw:65,days:["5","16ø","8","5","8","5","18"],w1:"2 mi WU · 7×1 mi @ Threshold / 2 min rest · 2 mi CD",w2:"2 mi WU · 4×400 @ 5k + 4×400 @ mile pace · 2 mi CD",w3:"",mp:"18 mi — last 6 at goal MP",race:""},
+  {n:16,mon:"2026-10-05",dates:"Oct 5–11",mpw:65,days:["9","11","10","5","8","8","14"],w1:"2 mi WU · 10×800 @ 10k / 2 min rest · 2 mi CD",w2:"",w3:"",mp:"2 mi WU · 10 mi at goal MP · 2 mi CD",race:""},
+  {n:17,mon:"2026-10-12",dates:"Oct 12–18",mpw:70,days:["5","16ø","10","5","7","9","18"],w1:"2 mi WU · 2×4 mi @ Threshold / 4 min rest · 1 mi FAST · 2 mi CD",w2:"2 mi WU · 10×30 sec uphill / jog down · CD to 7 mi",w3:"",mp:"",race:""},
+  {n:18,mon:"2026-10-19",dates:"Oct 19–25",mpw:70,days:["5","17ø","10","5","7","9","17"],w1:"2 mi WU · 3 mi @ Threshold · 2×800 @ 10k · 1 mi LT · 4×400 @ 5k · 2 mi CD",w2:"",w3:"",mp:"2 mi WU · 13 mi at goal MP · 2 mi CD",race:"Great GO! Halloween Race"},
+  {n:19,mon:"2026-10-26",dates:"Oct 26–Nov 1",mpw:75,days:["5","16ø","10","5","10","9","20"],w1:"2 mi WU · 8×1 mi @ Threshold / 1 min rest · 2 mi CD",w2:"",w3:"",mp:"",race:""},
+  {n:20,mon:"2026-11-02",dates:"Nov 2–8",mpw:55,days:["5","10","8","7","7","OFF","18"],w1:"2 mi WU · 10×1k @ 10k / 2 min rest · 2 mi CD",w2:"2 mi WU · 8×20 sec fast / 1 min easy · CD to 7 mi",w3:"",mp:"2 mi WU · 14 mi at goal MP · 2 mi CD",race:""},
+  {n:21,mon:"2026-11-09",dates:"Nov 9–15",mpw:42,days:["6","8","6","5","6","OFF","11"],w1:"2 mi WU · 8×800 @ LT / 1 min rest · 2 mi CD",w2:"2 mi WU · 4×400 @ mile pace / 2 min rest · 2 mi CD",w3:"",mp:"",race:""},
+  {n:22,mon:"2026-11-16",dates:"Nov 16–21",mpw:41,days:["OFF","5","4","3","OFF","3","26.22"],w1:"2 mi WU · 2 mi @ goal MP · 4×400 @ 10k · 1 mi @ goal MP · 1 mi CD",w2:"",w3:"",mp:"",race:"Philadelphia Marathon"},
+];
+
+const DN = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+let WEEKS = [];
+let loadedRuns = [];
+
+// ── helpers ──
+const fmtPace = s => { if(!s||s<=0)return"—"; const v=1609.34/s,mn=Math.floor(v/60),sc=Math.round(v%60); return`${mn}:${sc.toString().padStart(2,"0")}/mi`; };
+const fmtDist = m => (m/1609.34).toFixed(2)+" mi";
+const fmtTime = s => { const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sc=s%60; return h?`${h}h ${m}m`:`${m}m ${sc}s`; };
+const fmtDate = s => { try{return new Date(s).toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"});}catch{return s;} };
+const wkStart = w => new Date(w.mon+"T00:00:00");
+const curIdx  = () => { const t=new Date(); for(let i=WEEKS.length-1;i>=0;i--)if(t>=wkStart(WEEKS[i]))return i; return 0; };
+const wkForDate = ds => { const d=new Date(ds); for(let i=WEEKS.length-1;i>=0;i--)if(d>=wkStart(WEEKS[i]))return WEEKS[i]; return null; };
+const dayType = (w,di) => {
+  const m=w.days[di];
+  if(m==="OFF")return"rest";
+  if(w.race&&di===6&&m==="26.22")return"race";
+  if(di===6)return"long";
+  if(di===1&&(w.w1||w.w2))return"wkt";
+  if(di===4&&w.w3)return"wkt";
+  if(w.mp&&di===5)return"mp";
+  return"easy";
+};
+
+// ── boot: try to load from sheet, fall back to hardcoded ──
+async function init() {
+  const ss = document.getElementById("sheet-status");
+  try {
+    const res  = await fetch(APPS_SCRIPT_URL + "?action=plan");
+    const data = await res.json();
+    if (data.weeks && data.weeks.length > 0) {
+      WEEKS = data.weeks;
+      ss.className = "sheet-status ok";
+      ss.textContent = "Live data loaded from Google Sheet (" + WEEKS.length + " weeks)";
+    } else {
+      throw new Error("No weeks returned");
+    }
+  } catch(e) {
+    WEEKS = FALLBACK_WEEKS;
+    ss.className = "sheet-status err";
+    ss.textContent = "Could not reach Google Sheet — showing built-in plan data";
+  }
+
+  const ci = curIdx(), cw = WEEKS[ci] || WEEKS[0];
+  const race = new Date("2026-11-21T00:00:00");
+  const days = Math.max(0, Math.ceil((race - new Date()) / 86400000));
+  document.getElementById("cd").textContent = days > 0 ? days+" days to Philly" : "Race week!";
+  document.getElementById("mv").textContent = cw.mpw;
+  document.getElementById("mw").textContent = cw.n;
+  const pct = Math.round((ci/21)*100);
+  document.getElementById("mp").textContent = pct+"%";
+  document.getElementById("pbf").style.width = pct+"%";
+  buildChips(ci);
+  renderWks(ci);
+}
+
+function buildChips(ci) {
+  const el = document.getElementById("chips"); el.innerHTML = "";
+  WEEKS.forEach((w,i) => {
+    const b = document.createElement("button");
+    b.className = "chip"+(i===ci?" on":"")+(i<ci?" past":"");
+    b.textContent = "Wk "+w.n;
+    b.onclick = () => { renderWks(i); document.querySelectorAll(".chip").forEach((x,j)=>x.classList.toggle("on",j===i)); };
+    el.appendChild(b);
+  });
+}
+
+function renderWks(fi) {
+  const ci = curIdx(), el = document.getElementById("weeks"); el.innerHTML = "";
+  const end = Math.min(WEEKS.length-1, fi+2);
+  for (let wi=fi; wi<=end; wi++) {
+    const w=WEEKS[wi], cur=(wi===ci);
+    const card = document.createElement("div"); card.className="wcard"+(cur?" cur":"");
+    let h = `<div class="wh"><div class="wt">Week ${w.n} <span class="wd">${w.dates}</span>${cur?'<span class="cb">Now</span>':""}</div><div class="wm">${w.mpw} mi</div></div><div class="dg">`;
+    w.days.forEach((mi,di) => {
+      const type=dayType(w,di), tag={wkt:"wkt",mp:"MP",long:"long",race:"race"}[type]||"";
+      const mtx=mi==="OFF"?"—":mi.replace("ø","");
+      h+=`<div class="dc ${type}"><div class="dcl">${DN[di]}</div><div class="dcm">${mtx}</div>${tag?`<div class="dct">${tag}</div>`:""}</div>`;
+    });
+    h += `</div>`;
+    const wos=[];
+    if(w.w1&&w.w1!=="TBA")wos.push({l:"Tue AM",t:w.w1});
+    if(w.w2&&w.w2!=="TBA")wos.push({l:"Tue PM",t:w.w2});
+    if(w.w3)wos.push({l:"Fri PM",t:w.w3});
+    if(w.mp)wos.push({l:"MP run",t:w.mp});
+    if(w.race)wos.push({l:"Race",t:w.race});
+    if(wos.length){h+=`<div class="wo">`;wos.forEach(x=>h+=`<div class="wo-r"><b>${x.l}:</b> ${x.t}</div>`);h+=`</div>`;}
+    card.innerHTML=h; el.appendChild(card);
+  }
+  if (fi < WEEKS.length-3) {
+    const m=document.createElement("button"); m.className="more"; m.textContent="Show next weeks";
+    m.onclick=()=>{const nw=fi+3;renderWks(nw);document.querySelectorAll(".chip").forEach((x,j)=>x.classList.toggle("on",j===nw));};
+    el.appendChild(m);
+  }
+}
+
+function showTab(t, btn) {
+  document.getElementById("ps").style.display = t==="s"?"":"none";
+  document.getElementById("pr").style.display = t==="r"?"":"none";
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+  btn.classList.add("on");
+}
+
+// ── Strava ──
+async function fetchRuns() {
+  const tok = document.getElementById("tok").value.trim();
+  if (!tok) { setSt("Paste your access token first.",1); return; }
+  const btn=document.getElementById("fetch-btn"); btn.disabled=true; btn.textContent="Fetching…";
+  setSt("Proxying through Claude API…");
+  document.getElementById("alist").innerHTML="";
+  document.getElementById("all-btn").style.display="none";
+  try {
+    const res = await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+      model:"claude-sonnet-4-6",max_tokens:8000,
+      system:"You are a data proxy. Fetch the requested URL with the given headers and return ONLY the raw JSON response body — no prose, no markdown, no explanation.",
+      tools:[{type:"web_search_20250305",name:"web_search"}],
+      messages:[{role:"user",content:`Fetch this URL and return ONLY the raw JSON array, nothing else:\n\nGET https://www.strava.com/api/v3/athlete/activities?per_page=20\nAuthorization: Bearer ${tok}`}]
+    })});
+    const data = await res.json();
+    let raw = (data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("").trim();
+    raw = raw.replace(/^```[a-z]*\n?/i,"").replace(/\n?```$/,"").trim();
+    const s=raw.indexOf("["),e=raw.lastIndexOf("]");
+    if(s===-1||e===-1) throw new Error("No JSON array in response — token may be invalid or expired.");
+    const acts = JSON.parse(raw.slice(s,e+1));
+    loadedRuns = acts.filter(a=>a.type==="Run"||a.sport_type==="Run");
+    if(!loadedRuns.length){setSt("No recent runs found.");return;}
+    renderRuns(loadedRuns);
+    setSt(loadedRuns.length+" runs loaded.");
+    document.getElementById("all-btn").style.display="";
+  } catch(e) { setSt(e.message,1); }
+  btn.disabled=false; btn.textContent="Fetch runs";
+}
+
+function setSt(msg,err=0){const el=document.getElementById("st");el.textContent=msg;el.className="stat"+(err?" err":"");}
+
+function renderRuns(runs) {
+  const el=document.getElementById("alist"); el.innerHTML="";
+  runs.forEach((r,i)=>{
+    const wk=wkForDate(r.start_date_local||r.start_date);
+    const c=document.createElement("div"); c.className="ac"; c.dataset.i=i;
+    c.dataset.r=JSON.stringify({name:r.name,date:r.start_date_local||r.start_date,dist:r.distance||0,spd:r.average_speed||0,mv:r.moving_time||0,elev:r.total_elevation_gain||0,hr:r.average_heartrate||0,desc:r.description||""});
+    c.innerHTML=`<div class="an">${r.name}${wk?`<span class="aw">Wk ${wk.n}</span>`:`<span class="ap">Pre-block</span>`}</div>
+    <div class="am">
+      <span>${fmtDate(r.start_date_local||r.start_date)}</span>
+      <span>${fmtDist(r.distance||0)}</span>
+      <span>${fmtTime(r.moving_time||0)}</span>
+      <span>${fmtPace(r.average_speed||0)}</span>
+      ${r.total_elevation_gain?`<span>↑ ${Math.round(r.total_elevation_gain*3.281)} ft</span>`:""}
+      ${r.average_heartrate?`<span>♥ ${Math.round(r.average_heartrate)} bpm</span>`:""}
+    </div>
+    ${r.description?`<div class="adesc">${r.description}</div>`:""}
+    <button class="ab" id="ab-${i}" onclick="analyzeRun(${i})">Analyze</button>
+    <div class="fb" id="fb-${i}"></div>`;
+    el.appendChild(c);
+  });
+}
+
+async function analyzeRun(i) {
+  const card=document.querySelector(`.ac[data-i="${i}"]`);
+  const r=JSON.parse(card.dataset.r);
+  const btn=document.getElementById("ab-"+i), fb=document.getElementById("fb-"+i);
+  btn.disabled=true; fb.className="fb show load"; fb.textContent="Analyzing…";
+  const wk=wkForDate(r.date);
+  const ctx=wk
+    ?`Week ${wk.n} of 22 (${wk.dates}), target ${wk.mpw} mpw. Tue AM: ${wk.w1||"—"}. Tue PM: ${wk.w2||"—"}. Fri: ${wk.w3||"—"}. MP run: ${wk.mp||"—"}.`
+    :"Pre-block base building (before Jun 22, 2026).";
+  const prompt=`You are a running coach for Michael Malin — advanced high-mileage runner in St. Louis targeting 2:50 Philadelphia Marathon (6:27/mi) on Nov 21, 2026. PR: 2:57:03 (Mesa, Feb 2026).
+
+Run: "${r.name}" on ${fmtDate(r.date)}
+Distance: ${fmtDist(r.dist)} | Pace: ${fmtPace(r.spd)} | Time: ${fmtTime(r.mv)}${r.elev?` | Elev: ${Math.round(r.elev*3.281)} ft`:""}${r.hr?` | HR: ${Math.round(r.hr)} bpm`:""}
+${r.desc?`Athlete note: "${r.desc}"`:""}
+
+Training context: ${ctx}
+
+Athlete: DTRC + BR Racing Team. Shoes — easy: Nike Peg 42 / NB 1080 V15; workouts: NB Rebel V5; long/MP: ASICS Superblast 3; race: Vaporfly 3.2 or HOKA Rocket X3.
+
+Give 3–5 sentences of direct coaching feedback: how this run fits the week's goals, pacing vs 2:50 target, any positives or flags, and one actionable tip.`;
+  try {
+    const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,messages:[{role:"user",content:prompt}]})});
+    const data=await res.json();
+    const text=data.content?.find(b=>b.type==="text")?.text||"No feedback generated.";
+    fb.className="fb show"; fb.textContent=text;
+  } catch(e) { fb.className="fb show"; fb.textContent="Could not generate feedback. Try again."; }
+  btn.disabled=false;
+}
+
+async function analyzeAll() {
+  const btn=document.getElementById("all-btn"); btn.disabled=true; btn.textContent="Analyzing…";
+  for(let i=0;i<loadedRuns.length;i++){analyzeRun(i);await new Promise(r=>setTimeout(r,900));}
+  btn.disabled=false; btn.textContent="Analyze all";
+}
+
+init();
+</script>
+</body>
+</html>
